@@ -195,11 +195,11 @@ export async function sendApplicationSubmittedWebhook(
     grant_title: grant.title,
     grant_company: grant.company,
     grant_amount: grant.amount.toString(),
-    grant_deadline: grant.deadline.toISOString(),
+    grant_deadline: new Date(grant.deadline).toISOString(),
     grant_category: grant.category,
     application_id: application.id,
     application_status: application.status,
-    submitted_at: application.updatedAt?.toISOString() || new Date().toISOString(),
+    submitted_at: application.updatedAt ? new Date(application.updatedAt).toISOString() : new Date().toISOString(),
     ...applicationAnswers
   };
 
