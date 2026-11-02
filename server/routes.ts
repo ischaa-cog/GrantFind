@@ -7,6 +7,7 @@ import { generateCompanyToken, authenticateCompany, type AuthenticatedCompanyReq
 import { generateAdminToken, authenticateAdmin, type AuthenticatedAdminRequest } from "./admin-auth";
 import { loginUserSchema, registerUserSchema, loginCompanySchema, loginAdminSchema, insertCompanySchema, insertUserBusinessSchema } from "@shared/schema";
 import { sendUserRegistrationWebhook, sendBusinessCreatedWebhook, sendTestWebhook, sendApplicationSubmittedWebhook } from "./webhook";
+import { syncRegisteredUserToGhlInBackground } from "./ghl";
 import { sendRegistrationConfirmationEmail, sendTestEmail } from "./email";
 import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
 import { getStripePaymentMetrics, reconcilePaidRenewalInvoices, reconcilePendingCheckoutPayments } from "./stripe";
@@ -115,6 +116,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       sendRegistrationConfirmationEmail(newUser.email, newUser.firstName, newUser.lastName).catch(error => {
         console.error("Failed to send registration confirmation email:", error);
       });
+
+      syncRegisteredUserToGhlInBackground(newUser);
       
       res.status(201).json({
         message: "User created successfully",
@@ -217,6 +220,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
         sendUserRegistrationWebhook(user, getWebhookConfig).catch(console.error);
         sendRegistrationConfirmationEmail(user.email, user.firstName, user.lastName).catch(console.error);
+        syncRegisteredUserToGhlInBackground(user);
       }
 
       const token = generateToken(user.id, user.email);
