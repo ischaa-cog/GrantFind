@@ -1,4 +1,4 @@
-import { Home, Archive, ClipboardCheck, PenTool, Search, User, Lock, Crown, Users } from "lucide-react";
+import { Home, Archive, ClipboardCheck, PenTool, Search, User, Lock, Crown } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
@@ -50,7 +50,6 @@ export default function Sidebar() {
       items: [
         { icon: Home, label: "Home", href: "/", active: location === "/" },
         { icon: Archive, label: "Grants Vault", href: "/grants-vault", count: acceptedGrantsCount, active: location === "/grants-vault" },
-        ...(isAuthenticated ? [{ icon: Users, label: "Grant Writers", href: "/grant-writers", active: location === "/grant-writers" }] : []),
       ]
     },
     {
