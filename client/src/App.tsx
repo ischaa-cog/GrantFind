@@ -26,7 +26,6 @@ import LandingPage from "@/pages/landing";
 import LoginPage from "@/pages/login";
 import SignupPage from "@/pages/signup";
 import RegisterInvitePage from "@/pages/register-invite";
-import GrantWritersPage from "@/pages/grant-writers";
 import LaborDayTrialPage from "@/pages/labor-day-trial";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { useCompanyAuth } from "@/hooks/useCompanyAuth";
@@ -87,7 +86,7 @@ function Router() {
 
   const adminRoute = path.startsWith('/admin');
   const companyRoute = path.startsWith('/company');
-  const publicEntry = ['/signin', '/signup', '/register/invite', '/labor-day-bundle', '/grant-writers'].includes(path);
+  const publicEntry = ['/signin', '/signup', '/register/invite', '/labor-day-bundle'].includes(path);
   const routeLoading = adminRoute ? adminLoading : companyRoute ? companyLoading : isLoading;
   const activeAuth = adminRoute ? adminAuth : companyRoute ? companyAuth : userAuth;
   if (!publicEntry && routeLoading) {
@@ -187,7 +186,6 @@ function Router() {
       <Route path="/payment-success">
         {() => isAuthenticated ? <PaymentSuccessPage /> : <Redirect to="/signin" />}
       </Route>
-      <Route path="/grant-writers" component={GrantWritersPage} />
       
       <Route component={NotFound} />
     </Switch>
